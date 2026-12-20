@@ -25,6 +25,11 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -45,7 +50,7 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .lang-toggle {
@@ -60,13 +65,15 @@
     .lang-btn {
       background: transparent;
       border: none;
-      padding: 5px 12px;
-      font-size: 0.78rem;
+      padding: 8px 14px;
+      min-height: 36px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent);
       cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease;
       font-family: inherit;
+      touch-action: manipulation;
     }
 
     .lang-btn.active {
@@ -96,11 +103,12 @@
 
     h1 {
       font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
       color: var(--accent);
       letter-spacing: 0.3px;
       line-height: 1.25;
+      word-break: break-word;
     }
 
     .subtitle {
@@ -123,6 +131,7 @@
     .coauthors {
       margin-top: 12px;
       font-size: 0.93rem;
+      word-break: break-word;
     }
 
     .label {
@@ -132,20 +141,17 @@
 
     /* Right-side Square Portrait Slot */
     .avatar-box {
-      width: 148px;
-      height: 148px;
+      width: 152px;
+      height: 152px;
       flex-shrink: 0;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: linear-gradient(135deg, #f3efe8 0%, #eae3d8 100%);
       overflow: hidden;
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-      gap: 6px;
       box-shadow: 0 2px 10px rgba(44, 38, 35, 0.04);
     }
 
@@ -156,21 +162,33 @@
       display: block;
     }
 
-    .avatar-placeholder {
-      display: flex;
+    .media-fallback {
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
       padding: 12px;
       text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      width: 100%;
+      height: 100%;
     }
 
-    .avatar-placeholder svg {
-      width: 30px;
-      height: 30px;
+    .media-fallback svg {
+      width: 28px;
+      height: 28px;
       stroke: var(--accent);
       opacity: 0.45;
+    }
+
+    .is-broken img {
+      display: none;
+    }
+
+    .is-broken .media-fallback {
+      display: flex;
     }
 
     /* Sections */
@@ -190,10 +208,9 @@
       letter-spacing: 0.8px;
     }
 
-    /* 3. Milestones Table (4 columns) */
+    /* 3. Milestones Table (4 columns on desktop, card layout on mobile) */
     .table-wrap {
       width: 100%;
-      overflow-x: auto;
     }
 
     table {
@@ -223,7 +240,6 @@
       font-size: 0.78rem;
       display: block;
       margin-top: 2px;
-      white-space: nowrap;
     }
 
     .metrics-cell {
@@ -232,14 +248,41 @@
       color: var(--text);
     }
 
+    .report-details {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .report-details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 4px;
+      user-select: none;
+    }
+
+    .report-details ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .report-details li {
+      margin-bottom: 3px;
+    }
+
     .details-link {
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1px solid var(--accent);
-      padding-bottom: 1px;
+      padding-bottom: 2px;
       white-space: nowrap;
       font-weight: 500;
       font-size: 0.86rem;
+      display: inline-block;
+      padding-top: 4px;
       transition: opacity 0.2s ease;
     }
 
@@ -257,6 +300,7 @@
       padding: 8px 0;
       border-bottom: 1px dashed var(--line);
       font-size: 0.93rem;
+      word-break: break-word;
     }
 
     ul.cv-list li:last-child {
@@ -293,24 +337,19 @@
       box-shadow: 0 6px 16px rgba(44, 38, 35, 0.07);
     }
 
-    .gallery-placeholder {
+    .gallery-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       background: linear-gradient(135deg, #f3efe8 0%, #eae3d8 100%);
-      color: var(--muted);
-      font-size: 0.82rem;
-      gap: 8px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .gallery-placeholder svg {
-      width: 28px;
-      height: 28px;
-      stroke: var(--accent);
-      opacity: 0.45;
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .gallery-caption {
@@ -348,7 +387,7 @@
       text-align: center;
     }
 
-    /* Non-intrusive toast message (no alert) */
+    /* Non-intrusive toast message */
     #toast-msg {
       display: none;
       position: fixed;
@@ -366,12 +405,8 @@
       max-width: 90vw;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 640px) {
-      body {
-        padding: 20px 16px 60px;
-      }
-
+    /* Tablet / Small Desktop */
+    @media (max-width: 720px) {
       header {
         flex-direction: column-reverse;
         align-items: flex-start;
@@ -379,22 +414,76 @@
       }
 
       .avatar-box {
-        width: 112px;
-        height: 112px;
+        width: 124px;
+        height: 124px;
+      }
+    }
+
+    /* Mobile Responsive Layout */
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 14px 60px;
       }
 
       h1 {
-        font-size: 1.72rem;
+        font-size: 1.62rem;
       }
 
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
+      /* Stack Milestones table into clean academic cards */
+      table,
+      thead,
+      tbody,
+      tr,
       th,
       td {
-        font-size: 0.84rem;
-        padding: 10px 6px;
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      td {
+        border-bottom: 1px dashed var(--line);
+        padding: 8px 0;
+      }
+
+      td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 2px;
+      }
+
+      .metrics-cell {
+        white-space: normal;
+      }
+
+      /* 1-column gallery on narrow phones, 2-column on slightly wider small screens */
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 480px) and (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -413,8 +502,8 @@
     <!-- 2. Profile Header -->
     <header id="profile">
       <div class="profile-info">
-        <h1 data-i18n="name">布布 (Brayden ZhangJing)</h1>
-        <p class="subtitle" data-i18n="subtitle">学龄前儿童 · 文盲</p>
+        <h1 data-i18n="name">布布 (Brayden ZhangJing) -学龄前儿童 文盲</h1>
+        <p class="subtitle" data-i18n="subtitle">First-Year Human Explorer · Independent Researcher in Sleep &amp; Milk</p>
 
         <div class="meta">
           <span><strong data-i18n="dobLabel">出生日期：</strong><span data-i18n="dobVal">2026-11-02</span></span>
@@ -433,10 +522,11 @@
         </p>
       </div>
 
-      <!-- Right-side Portrait Placeholder (avatar.jpg) -->
-      <div class="avatar-box" title="avatar.jpg">
-        <div class="avatar-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Right-side Square Portrait (avatar.jpg with fallback) -->
+      <div class="avatar-box" id="avatar-box">
+        <img src="avatar.jpg" alt="Brayden ZhangJing" loading="eager" />
+        <div class="media-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
@@ -460,18 +550,33 @@
           </thead>
           <tbody>
             <tr>
-              <td>
+              <td data-label="阶段" data-label-zh="阶段" data-label-en="Period">
                 <strong data-i18n="m1Title">第 1 个月</strong>
                 <span class="period-sub">2026.11 - 12</span>
               </td>
-              <td class="metrics-cell">
-                51cm→56.5cm<br />3.4kg→4.65kg
+              <td class="metrics-cell" data-label="身高/体重" data-label-zh="身高/体重" data-label-en="Height / Weight">
+                体重：3.4kg→4.65kg（+1.25kg）<br />
+                身长：51cm→56.5cm（+5.5cm）
               </td>
-              <td data-i18n="m1Report">
-                混合喂养总奶量 300→700ml；作息规律，傍晚偶有闹觉；尿不湿由 NB 升至 S 码；按时完成 AD、K1、益生菌补充及首月疫苗接种；顺利办理户口页与社保卡并举办满月派对。
+              <td data-label="成长月报" data-label-zh="成长月报" data-label-en="Monthly Report">
+                <span data-i18n="m1Summary">混合喂养总奶量 300ml→700ml；作息较规律，安静天使宝宝；顺利完成户籍、社保卡办理与满月派对。</span>
+                <details class="report-details">
+                  <summary data-i18n="m1Expand">展开完整记录</summary>
+                  <ul>
+                    <li data-i18n="dClothes">衣物：52码→59码，59码为主。</li>
+                    <li data-i18n="dFeeding">喂养：总奶量300ml→700ml，混合喂养，白天母乳瓶喂6顿（每顿90ml）；晚上奶粉2顿（每顿90ml）。</li>
+                    <li data-i18n="dSleep">睡眠：早7-8点起床，晚20点后睡眠，白天小睡正常；傍晚18-20点闹觉需抱哄，凌晨4-6点胀气严重需趴睡。</li>
+                    <li data-i18n="dDiaper">尿不湿：NB码→S码，每天8-9次大便，乳糖不耐受++。</li>
+                    <li data-i18n="dSupps">补剂：BB12益生菌吃2周（降黄疸）；每日一滴AD；每周一K1。</li>
+                    <li data-i18n="dVaccines">疫苗：第1天打卡介苗、乙肝第一针；第33天打乙肝第一针。</li>
+                    <li data-i18n="dCare">护理：每天洗澡，每日面霜、屁屁霜、紫草油；湿疹桃子水。</li>
+                    <li data-i18n="dToys">玩具与早教：心情好时追视黑白卡；听宝宝巴士儿歌。</li>
+                    <li data-i18n="dEvents">性格与事件：喜欢盯着人看，安静的天使宝宝；户口页、社保卡办理完成，举办满月派对。</li>
+                  </ul>
+                </details>
               </td>
-              <td>
-                <a class="details-link js-toast-link" href="#milestones" data-toast-zh="此处可在上线后链接至第 1 个月的详细成长月报文档" data-toast-en="This link can point to the full Month 1 report once live." data-i18n="m1Details">查看详情 →</a>
+              <td data-label="详细情况" data-label-zh="详细情况" data-label-en="Details">
+                <a class="details-link js-toast-link" href="#milestones" data-toast-zh="可替换为第 1 个月详细月报文档或笔记链接" data-toast-en="Replace with your full Month 1 report link." data-i18n="m1Details">详细情况 →</a>
               </td>
             </tr>
           </tbody>
@@ -511,41 +616,52 @@
       <h2 data-i18n="galleryTitle">影像集</h2>
       <div class="gallery-grid">
         <div class="gallery-item">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>photo1.jpg</span>
+          <div class="gallery-thumb">
+            <img src="photo1.jpg" alt="Brayden Day 01" loading="lazy" />
+            <div class="media-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>photo1.jpg</span>
+            </div>
           </div>
           <div class="gallery-caption" data-i18n="fig1">图 1. Day 01 登陆</div>
         </div>
+
         <div class="gallery-item">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>photo2.jpg</span>
+          <div class="gallery-thumb">
+            <img src="photo2.jpg" alt="Brayden Month 1" loading="lazy" />
+            <div class="media-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>photo2.jpg</span>
+            </div>
           </div>
           <div class="gallery-caption" data-i18n="fig2">图 2. Month 1 满月</div>
         </div>
+
         <div class="gallery-item">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>photo3.jpg</span>
+          <div class="gallery-thumb">
+            <img src="photo3.jpg" alt="Brayden Daily" loading="lazy" />
+            <div class="media-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>photo3.jpg</span>
+            </div>
           </div>
           <div class="gallery-caption" data-i18n="fig3">图 3. 日常记录</div>
         </div>
       </div>
 
-      <a class="gallery-link js-toast-link" href="#gallery" data-toast-zh="此处可在上线后跳转至布布的完整云相册链接" data-toast-en="This link will redirect to Brayden's full cloud album once live." data-i18n="archiveLink">
+      <a class="gallery-link js-toast-link" href="#gallery" data-toast-zh="可替换为完整云相册链接（如 Google Photos / iCloud）" data-toast-en="Replace with your full cloud album link." data-i18n="archiveLink">
         → 查看完整相册（更多精选影像）
       </a>
     </section>
@@ -565,7 +681,19 @@
       const DOB_STR = "2026-11-02";
       let currentLang = "zh";
 
-      // Calculate exact age in days from DOB based on current system date
+      // Attach graceful image error fallbacks so missing files show a clean placeholder
+      document.querySelectorAll(".avatar-box img, .gallery-thumb img").forEach(function (img) {
+        function markBroken() {
+          const parent = img.parentElement;
+          if (parent) parent.classList.add("is-broken");
+        }
+        img.addEventListener("error", markBroken);
+        if (img.complete && img.naturalWidth === 0) {
+          markBroken();
+        }
+      });
+
+      // Calculate exact age in days from DOB using local system date
       function getDaysSinceBirth() {
         const parts = DOB_STR.split("-").map(Number);
         const birthUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
@@ -578,8 +706,8 @@
       const translations = {
         zh: {
           pageTitle: "布布 (Brayden ZhangJing) | 个人学术简历",
-          name: "布布 (Brayden ZhangJing)",
-          subtitle: "学龄前儿童 · 文盲",
+          name: "布布 (Brayden ZhangJing) -学龄前儿童 文盲",
+          subtitle: "First-Year Human Explorer · Independent Researcher in Sleep & Milk",
           dobLabel: "出生日期：",
           dobVal: "2026-11-02",
           bloodLabel: "血型：",
@@ -595,8 +723,18 @@
           thReport: "成长月报",
           thDetails: "详细情况",
           m1Title: "第 1 个月",
-          m1Report: "混合喂养总奶量 300→700ml；作息规律，傍晚偶有闹觉；尿不湿由 NB 升至 S 码；按时完成 AD、K1、益生菌补充及首月疫苗接种；顺利办理户口页与社保卡并举办满月派对。",
-          m1Details: "查看详情 →",
+          m1Summary: "混合喂养总奶量 300ml→700ml；作息较规律，安静天使宝宝；顺利完成户籍、社保卡办理与满月派对。",
+          m1Expand: "展开完整记录",
+          dClothes: "衣物：52码→59码，59码为主。",
+          dFeeding: "喂养：总奶量300ml→700ml，混合喂养，白天母乳瓶喂6顿（每顿90ml）；晚上奶粉2顿（每顿90ml）。",
+          dSleep: "睡眠：早7-8点起床，晚20点后睡眠，白天小睡正常；傍晚18-20点闹觉需抱哄，凌晨4-6点胀气严重需趴睡。",
+          dDiaper: "尿不湿：NB码→S码，每天8-9次大便，乳糖不耐受++。",
+          dSupps: "补剂：BB12益生菌吃2周（降黄疸）；每日一滴AD；每周一K1。",
+          dVaccines: "疫苗：第1天打卡介苗、乙肝第一针；第33天打乙肝第一针。",
+          dCare: "护理：每天洗澡，每日面霜、屁屁霜、紫草油；湿疹桃子水。",
+          dToys: "玩具与早教：心情好时追视黑白卡；听宝宝巴士儿歌。",
+          dEvents: "性格与事件：喜欢盯着人看，安静的天使宝宝；户口页、社保卡办理完成，举办满月派对。",
+          m1Details: "详细情况 →",
           curriculumTitle: "启蒙课表",
           booksLabel: "已读绘本：",
           booksVal: "黑白视觉激发卡系列",
@@ -614,8 +752,8 @@
         },
         en: {
           pageTitle: "Brayden ZhangJing (布布) | Curriculum Vitae",
-          name: "Brayden ZhangJing (布布)",
-          subtitle: "Preschooler · Illiterate",
+          name: "Brayden ZhangJing (布布) - Preschooler · Illiterate",
+          subtitle: "First-Year Human Explorer · Independent Researcher in Sleep & Milk",
           dobLabel: "DOB: ",
           dobVal: "2026-11-02",
           bloodLabel: "Blood Type: ",
@@ -631,8 +769,18 @@
           thReport: "Monthly Report",
           thDetails: "Details",
           m1Title: "Month 1",
-          m1Report: "Mixed feeding increased from 300→700ml/day; steady sleep routine with mild evening fussiness; diapers upgraded from NB to S; stayed on track with AD, K1, probiotics, and Month 1 vaccines; completed hukou & social security card and celebrated full-month party.",
-          m1Details: "View Details →",
+          m1Summary: "Mixed feeding 300ml→700ml/day; calm angel baby with steady rhythm; hukou, social security card, and full-month party completed.",
+          m1Expand: "Expand Full Log",
+          dClothes: "Clothes: Size 52→59 (mostly 59).",
+          dFeeding: "Feeding: 300ml→700ml mixed; 6 daytime breast-milk bottles (90ml each) + 2 night formula bottles (90ml each).",
+          dSleep: "Sleep: Wakes 7–8am, sleeps after 8pm, normal naps; evening fussiness 6–8pm (soothed by holding), gas 4–6am (tummy sleep).",
+          dDiaper: "Diapers: NB→S, 8–9 stools/day, lactose intolerance++.",
+          dSupps: "Supplements: BB12 probiotics for 2 weeks (jaundice), 1 drop AD daily, K1 weekly.",
+          dVaccines: "Vaccines: Day 1 BCG & HepB #1; Day 33 HepB dose recorded.",
+          dCare: "Skincare: Daily bath, face cream, diaper cream, comfrey oil; peach lotion for eczema.",
+          dToys: "Toys & Audio: Tracks B&W cards when in good mood; listens to BabyBus.",
+          dEvents: "Traits & Events: Loves staring at people, quiet angel baby; hukou & social card done, full-month party held.",
+          m1Details: "Details →",
           curriculumTitle: "Curriculum",
           booksLabel: "Picture Books: ",
           booksVal: "Black & White Visual Stimulation Cards Series",
@@ -654,6 +802,7 @@
       const btnEn = document.getElementById("btn-en");
       const ageEl = document.getElementById("dynamic-age");
       const i18nElements = document.querySelectorAll("[data-i18n]");
+      const labelCells = document.querySelectorAll("td[data-label-zh][data-label-en]");
 
       function updateAgeText(lang) {
         const days = getDaysSinceBirth();
@@ -675,6 +824,10 @@
           }
         });
 
+        labelCells.forEach(function (td) {
+          td.setAttribute("data-label", lang === "zh" ? td.getAttribute("data-label-zh") : td.getAttribute("data-label-en"));
+        });
+
         updateAgeText(lang);
         btnZh.classList.toggle("active", lang === "zh");
         btnEn.classList.toggle("active", lang === "en");
@@ -688,7 +841,6 @@
         setLanguage("en");
       });
 
-      // Initialize default view in Chinese
       setLanguage("zh");
 
       // Toast notification for placeholder links
