@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>布布 (Brayden ZhangJing) | 个人学术简历</title>
+  <!-- Load Google Fonts: Inter for crisp UI/body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Warm Cream-and-Espresso Academic Palette */
+    :root {
+      --bg: #faf9f6;
+      --text: #2c2623;
+      --muted: #6e6259;
+      --accent: #5d4a3a;
+      --line: #e6e0d6;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      padding: 28px 20px 76px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 1. Top Utility Bar with 中文 / EN Toggle */
+    .utility-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #faf9f6;
+    }
+
+    .lang-btn:not(.active):hover {
+      background: rgba(93, 74, 58, 0.08);
+    }
+
+    /* 2. Profile Header */
+    header {
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 0.93rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+
+    .interests,
+    .coauthors {
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+
+    .label {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Right-side Square Portrait Slot */
+    .avatar-box {
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #f3efe8 0%, #eae3d8 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(44, 38, 35, 0.04);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .avatar-placeholder svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--accent);
+      opacity: 0.45;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* 3. Milestones Table (4 columns) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    .period-sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: block;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .metrics-cell {
+      white-space: nowrap;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .details-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      font-weight: 500;
+      font-size: 0.86rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .details-link:hover {
+      opacity: 0.65;
+    }
+
+    /* 4 & 5. Lists */
+    ul.cv-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.cv-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.93rem;
+    }
+
+    ul.cv-list li:last-child {
+      border-bottom: none;
+    }
+
+    .date-tag {
+      display: inline-block;
+      min-width: 68px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 500;
+    }
+
+    /* 6. Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(44, 38, 35, 0.07);
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f3efe8 0%, #eae3d8 100%);
+      color: var(--muted);
+      font-size: 0.82rem;
+      gap: 8px;
+    }
+
+    .gallery-placeholder svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--accent);
+      opacity: 0.45;
+    }
+
+    .gallery-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 6px;
+      border-top: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .gallery-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .gallery-link:hover {
+      opacity: 0.65;
+    }
+
+    /* 7. Minimal Footer */
+    footer {
+      margin-top: 52px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Non-intrusive toast message (no alert) */
+    #toast-msg {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #faf9f6;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 20px rgba(44, 38, 35, 0.18);
+      z-index: 50;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 16px 60px;
+      }
+
+      header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .avatar-box {
+        width: 112px;
+        height: 112px;
+      }
+
+      h1 {
+        font-size: 1.72rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      th,
+      td {
+        font-size: 0.84rem;
+        padding: 10px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="utility-bar">
+      <div class="lang-toggle" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="btn-zh" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" id="btn-en" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <!-- 2. Profile Header -->
+    <header id="profile">
+      <div class="profile-info">
+        <h1 data-i18n="name">布布 (Brayden ZhangJing)</h1>
+        <p class="subtitle" data-i18n="subtitle">学龄前儿童 · 文盲</p>
+
+        <div class="meta">
+          <span><strong data-i18n="dobLabel">出生日期：</strong><span data-i18n="dobVal">2026-11-02</span></span>
+          <span><strong data-i18n="bloodLabel">血型：</strong><span data-i18n="bloodVal">A 型</span></span>
+          <span><strong data-i18n="ageLabel">年龄：</strong><span id="dynamic-age">第 49 天</span></span>
+        </div>
+
+        <p class="interests">
+          <span class="label" data-i18n="interestsLabel">研究方向：</span>
+          <span data-i18n="interestsVal">睡眠优化、体重增长、地心引力与抬头控制。</span>
+        </p>
+
+        <p class="coauthors">
+          <span class="label" data-i18n="coauthorsLabel">合作者与实验室成员：</span>
+          <span data-i18n="coauthorsVal">Eden WuYidan（首席研究员） / Shawn ZhangShuai（项目资助方）</span>
+        </p>
+      </div>
+
+      <!-- Right-side Portrait Placeholder (avatar.jpg) -->
+      <div class="avatar-box" title="avatar.jpg">
+        <div class="avatar-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>avatar.jpg</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Milestones & Growth Metrics -->
+    <section id="milestones">
+      <h2 data-i18n="milestonesTitle">成长里程碑</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thPeriod">阶段</th>
+              <th data-i18n="thMetrics">身高/体重</th>
+              <th data-i18n="thReport">成长月报</th>
+              <th data-i18n="thDetails">详细情况</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong data-i18n="m1Title">第 1 个月</strong>
+                <span class="period-sub">2026.11 - 12</span>
+              </td>
+              <td class="metrics-cell">
+                51cm→56.5cm<br />3.4kg→4.65kg
+              </td>
+              <td data-i18n="m1Report">
+                混合喂养总奶量 300→700ml；作息规律，傍晚偶有闹觉；尿不湿由 NB 升至 S 码；按时完成 AD、K1、益生菌补充及首月疫苗接种；顺利办理户口页与社保卡并举办满月派对。
+              </td>
+              <td>
+                <a class="details-link js-toast-link" href="#milestones" data-toast-zh="此处可在上线后链接至第 1 个月的详细成长月报文档" data-toast-en="This link can point to the full Month 1 report once live." data-i18n="m1Details">查看详情 →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Curriculum & Selected Readings -->
+    <section id="curriculum">
+      <h2 data-i18n="curriculumTitle">启蒙课表</h2>
+      <ul class="cv-list">
+        <li>
+          <span class="label" data-i18n="booksLabel">已读绘本：</span>
+          <span data-i18n="booksVal">黑白视觉激发卡系列</span>
+        </li>
+        <li>
+          <span class="label" data-i18n="audioLabel">已听儿歌：</span>
+          <span data-i18n="audioVal">sss英文儿歌、宝宝巴士</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Honors & Firsts -->
+    <section id="honors">
+      <h2 data-i18n="honorsTitle">荣誉与首次记录</h2>
+      <ul class="cv-list">
+        <li>
+          <span class="date-tag">Day 30</span>
+          <strong data-i18n="h1Award">首个满月里程碑：</strong>
+          <span data-i18n="h1Desc">圆满完成满月体检。</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Gallery -->
+    <section id="gallery">
+      <h2 data-i18n="galleryTitle">影像集</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>photo1.jpg</span>
+          </div>
+          <div class="gallery-caption" data-i18n="fig1">图 1. Day 01 登陆</div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>photo2.jpg</span>
+          </div>
+          <div class="gallery-caption" data-i18n="fig2">图 2. Month 1 满月</div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>photo3.jpg</span>
+          </div>
+          <div class="gallery-caption" data-i18n="fig3">图 3. 日常记录</div>
+        </div>
+      </div>
+
+      <a class="gallery-link js-toast-link" href="#gallery" data-toast-zh="此处可在上线后跳转至布布的完整云相册链接" data-toast-en="This link will redirect to Brayden's full cloud album once live." data-i18n="archiveLink">
+        → 查看完整相册（更多精选影像）
+      </a>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer data-i18n="footer">
+      最后更新：2026年12月 · 为布布 (Brayden ZhangJing) 用爱构建
+    </footer>
+
+  </div>
+
+  <!-- Non-intrusive toast message -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DOB_STR = "2026-11-02";
+      let currentLang = "zh";
+
+      // Calculate exact age in days from DOB based on current system date
+      function getDaysSinceBirth() {
+        const parts = DOB_STR.split("-").map(Number);
+        const birthUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const now = new Date();
+        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.floor((todayUtc - birthUtc) / (1000 * 60 * 60 * 24));
+        return diffDays >= 0 ? diffDays : 0;
+      }
+
+      const translations = {
+        zh: {
+          pageTitle: "布布 (Brayden ZhangJing) | 个人学术简历",
+          name: "布布 (Brayden ZhangJing)",
+          subtitle: "学龄前儿童 · 文盲",
+          dobLabel: "出生日期：",
+          dobVal: "2026-11-02",
+          bloodLabel: "血型：",
+          bloodVal: "A 型",
+          ageLabel: "年龄：",
+          interestsLabel: "研究方向：",
+          interestsVal: "睡眠优化、体重增长、地心引力与抬头控制。",
+          coauthorsLabel: "合作者与实验室成员：",
+          coauthorsVal: "Eden WuYidan（首席研究员） / Shawn ZhangShuai（项目资助方）",
+          milestonesTitle: "成长里程碑",
+          thPeriod: "阶段",
+          thMetrics: "身高/体重",
+          thReport: "成长月报",
+          thDetails: "详细情况",
+          m1Title: "第 1 个月",
+          m1Report: "混合喂养总奶量 300→700ml；作息规律，傍晚偶有闹觉；尿不湿由 NB 升至 S 码；按时完成 AD、K1、益生菌补充及首月疫苗接种；顺利办理户口页与社保卡并举办满月派对。",
+          m1Details: "查看详情 →",
+          curriculumTitle: "启蒙课表",
+          booksLabel: "已读绘本：",
+          booksVal: "黑白视觉激发卡系列",
+          audioLabel: "已听儿歌：",
+          audioVal: "sss英文儿歌、宝宝巴士",
+          honorsTitle: "荣誉与首次记录",
+          h1Award: "首个满月里程碑：",
+          h1Desc: "圆满完成满月体检。",
+          galleryTitle: "影像集",
+          fig1: "图 1. Day 01 登陆",
+          fig2: "图 2. Month 1 满月",
+          fig3: "图 3. 日常记录",
+          archiveLink: "→ 查看完整相册（更多精选影像）",
+          footer: "最后更新：2026年12月 · 为布布 (Brayden ZhangJing) 用爱构建"
+        },
+        en: {
+          pageTitle: "Brayden ZhangJing (布布) | Curriculum Vitae",
+          name: "Brayden ZhangJing (布布)",
+          subtitle: "Preschooler · Illiterate",
+          dobLabel: "DOB: ",
+          dobVal: "2026-11-02",
+          bloodLabel: "Blood Type: ",
+          bloodVal: "Type A",
+          ageLabel: "Age: ",
+          interestsLabel: "Research Interests: ",
+          interestsVal: "Sleep Optimization, Weight Gain, Gravity & Neck Control.",
+          coauthorsLabel: "Co-authors & Lab Members: ",
+          coauthorsVal: "Eden WuYidan (Principal Investigator) / Shawn ZhangShuai (Project Sponsor)",
+          milestonesTitle: "Milestones",
+          thPeriod: "Period",
+          thMetrics: "Height / Weight",
+          thReport: "Monthly Report",
+          thDetails: "Details",
+          m1Title: "Month 1",
+          m1Report: "Mixed feeding increased from 300→700ml/day; steady sleep routine with mild evening fussiness; diapers upgraded from NB to S; stayed on track with AD, K1, probiotics, and Month 1 vaccines; completed hukou & social security card and celebrated full-month party.",
+          m1Details: "View Details →",
+          curriculumTitle: "Curriculum",
+          booksLabel: "Picture Books: ",
+          booksVal: "Black & White Visual Stimulation Cards Series",
+          audioLabel: "Audio Corpus: ",
+          audioVal: "Super Simple Songs, BabyBus",
+          honorsTitle: "Honors & Firsts",
+          h1Award: "First Full-Month Milestone: ",
+          h1Desc: "Successfully completed the 1-month checkup.",
+          galleryTitle: "Gallery",
+          fig1: "Fig 1. Day 01 Arrival",
+          fig2: "Fig 2. Month 1 Milestone",
+          fig3: "Fig 3. Daily Moments",
+          archiveLink: "→ View Full Archive (More Selected Photos)",
+          footer: "Last updated: December 2026 · Built with ♥ for Brayden ZhangJing"
+        }
+      };
+
+      const btnZh = document.getElementById("btn-zh");
+      const btnEn = document.getElementById("btn-en");
+      const ageEl = document.getElementById("dynamic-age");
+      const i18nElements = document.querySelectorAll("[data-i18n]");
+
+      function updateAgeText(lang) {
+        const days = getDaysSinceBirth();
+        ageEl.textContent = lang === "zh" ? ("第 " + days + " 天") : ("Day " + days);
+      }
+
+      function setLanguage(lang) {
+        const dict = translations[lang];
+        if (!dict) return;
+
+        currentLang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.title = dict.pageTitle;
+
+        i18nElements.forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        updateAgeText(lang);
+        btnZh.classList.toggle("active", lang === "zh");
+        btnEn.classList.toggle("active", lang === "en");
+      }
+
+      btnZh.addEventListener("click", function () {
+        setLanguage("zh");
+      });
+
+      btnEn.addEventListener("click", function () {
+        setLanguage("en");
+      });
+
+      // Initialize default view in Chinese
+      setLanguage("zh");
+
+      // Toast notification for placeholder links
+      const toast = document.getElementById("toast-msg");
+      let toastTimer = null;
+
+      document.querySelectorAll(".js-toast-link").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (!toast) return;
+          toast.textContent = currentLang === "zh"
+            ? link.getAttribute("data-toast-zh")
+            : link.getAttribute("data-toast-en");
+          toast.style.display = "block";
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.style.display = "none";
+          }, 2600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
